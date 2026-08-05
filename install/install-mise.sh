@@ -37,7 +37,9 @@ _install() {
   gpg_home=${GNUPGHOME:-$XDG_DATA_HOME/gnupg}
   mkdir -p "$gpg_home"
   chmod 0700 "$gpg_home"
+}
 
+_install_tools() {
   # Install tools
   mise use -g bat
   mise use -g btop
@@ -94,15 +96,18 @@ _install() {
   mise use -g elixir@1.19.5
 }
 
-# If mise is not installed, then we install it.
-# If mise is installed and FORCE_INSTALL is set to true, we also install
-should_install=0
-has_cmd mise || should_install=1
-has_cmd mise && is_true "$force_install" && should_install=1
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  # If mise is not installed, then we install it.
+  # If mise is installed and FORCE_INSTALL is set to true, we also install
+  should_install=0
+  has_cmd mise || should_install=1
+  has_cmd mise && is_true "$force_install" && should_install=1
 
-if is_true "$should_install"; then
-  info "Installing mise"
-  _install
-else
-  info "Mise is already installed. Run update-script to update"
+  if is_true "$should_install"; then
+    info "Installing mise"
+    _install
+    _install_tools
+  else
+    info "Mise is already installed. Run update-script to update"
+  fi
 fi

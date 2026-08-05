@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source "$DOTFILES/bootstrap"
+source "$DOTFILES/install/install-mise.sh"
 
 _update() {
   local old_python_version new_python_version
@@ -33,5 +33,6 @@ if ! has_cmd mise; then
   warning_severe "Mise is not installed. Run the install-script"
 else
   info "Updating Mise"
+  _install_tools
   _update && success "Mise updated"
 fi
