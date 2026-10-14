@@ -37,7 +37,7 @@ fi
 dot_update scripts
 
 # Update packages
-dot_install packages
+dot_update packages
 
 # Update Mise
 dot_update mise

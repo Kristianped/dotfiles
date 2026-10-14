@@ -64,12 +64,12 @@ _install_tools() {
   mise use -g oc
 
   # Install Java
-  mise use -g java@temurin-25
+  mise use -g java@temurin-27
   mise use -g maven@3
   mise use -g gradle@9
 
   # Install node
-  mise use -g node@24
+  mise use -g node@26
   mise use -g npm:prettier
   mise use -g npm:bash-language-server
 
