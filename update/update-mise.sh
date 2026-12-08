@@ -11,6 +11,7 @@ _update() {
 
   # Update mise
   mise self-update -y
+  wait
 
   # Update tools
   mise upgrade
@@ -27,6 +28,10 @@ _update() {
     mise install -f "pipx:*"
     wait
   fi
+
+  # Prune old versions
+  mise prune -y
+  wait
 }
 
 if ! has_cmd mise; then

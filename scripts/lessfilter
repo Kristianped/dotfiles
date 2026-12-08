@@ -64,9 +64,9 @@ if [[ "$kind" == "vnd.sqlite3" ]] && has_cmd yes sqlite3 bat; then
 # https://github.com/wofr06/lesspipe/pull/107
 elif [[ -d "$1" ]]; then
   if has_cmd eza; then
-	eza -ghla --group-directories-first --git --color=always --icons "$1"
+	eza -ghla --group-directories-first --git --color=always --icons=always "$1"
   elif has_cmd exa; then
-	exa -ghla --group-directories-first --color=always --icons "$1"
+	exa -ghla --group-directories-first --color=always --icons=always "$1"
   else
     command ls -ghla
   fi

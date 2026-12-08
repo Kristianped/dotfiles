@@ -137,6 +137,7 @@ append_to_path() {
 
 # Set the list of directories that zsh searches for commands.
 prepend_to_path "p" "$TOOLBOX_HOME/scripts"
+prepend_to_path "p" "$TOOLBOX_HOME/bin"
 prepend_to_path "p" "$XDG_DATA_HOME/python/bin"
 prepend_to_path "p" "$XDG_DATA_HOME/nvim/bin"
 prepend_to_path "p" "$XDG_BIN_HOME"

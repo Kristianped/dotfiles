@@ -50,6 +50,7 @@ _install_tools() {
   mise use -g jq
   mise use -g lazygit
   mise use -g pandoc
+  mise use -g pnpm
   mise use -g ripgrep
   mise use -g shfmt
   mise use -g shellcheck
@@ -72,6 +73,7 @@ _install_tools() {
   mise use -g node@26
   mise use -g npm:prettier
   mise use -g npm:bash-language-server
+  mise use -g npm:tiged
 
   # Install python
   mise use -g python@3.14
@@ -90,10 +92,11 @@ _install_tools() {
   mise use -g cargo:usage-cli
 
   # Install other programming languages
-  mise use -g go@1.23
-  mise use -g lua@5.1
-  mise use -g erlang@28
-  mise use -g elixir@1.19.5
+  mise use -g dotnet@latest
+  mise use -g go@1.27
+  mise use -g lua@5.5
+  mise use -g erlang@29
+  mise use -g elixir@1.20
 }
 
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
